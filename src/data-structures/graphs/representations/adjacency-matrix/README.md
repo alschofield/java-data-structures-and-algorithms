@@ -1,9 +1,9 @@
 # Adjacency Matrix
 ## How It Works
-A contiguous V by V grid makes edge membership a single indexed read.
+A contiguous, dynamically resized N by N grid stores weighted edge cells and makes edge membership a single indexed read.
 ## Required API
-`AdjacencyMatrix`: constructor `(int vertexCount, boolean directed)`; `addEdge(int,int)`, `removeEdge(int,int)`, `hasEdge(int,int)`, `neighbors(int, IntConsumer)`, `vertexCount()`, `edgeCount()`.
+`AdjacencyMatrix<T>`: `create(boolean directed)`; `addNode(T value)` returns `Node<T>`; `nodeAt(int index)` and `nodeForValue(T value)` look up handles; `addEdge(Node<T>,Node<T>,long)`, `removeEdge(Node<T>,Node<T>)`, `hasEdge(Node<T>,Node<T>)`, `neighbors(Node<T>, BiConsumer<Node<T>,Long>)`, `nodeCount()`, and `edgeCount()`; exposes a dynamic index-based `GraphView` adapter.
 ## Contract
-Vertices are `[0,V)`; fresh cells are clear; undirected updates are symmetric; duplicate adds and absent removals are documented no-ops; neighbor iteration scans the full row.
+Create an empty directed or undirected graph, then add uniquely valued nodes with caller-supplied values. Each returned node handle is stable, owns an immutable graph-assigned dense index, and only handles owned by this graph are valid edge endpoints. New rows and columns contain no edges; every present cell stores its edge weight; undirected updates are symmetric with the same weight; duplicate adds and absent removals are documented no-ops; weighted-neighbor iteration scans the full row. Its `GraphView` adapter remains current as nodes and edges are added and maps handles to their indexes.
 ## Complexity Targets
-Add/remove/test O(1); neighbor iteration O(V); full traversal O(V^2); O(V^2) space.
+`addNode` O(N^2); add/remove/test O(1); neighbor iteration O(N); full traversal O(N^2); O(N^2) space.
