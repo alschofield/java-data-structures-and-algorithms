@@ -4,6 +4,8 @@ An array-backed circular buffer keeps independent wrapped head and tail indexes.
 ## Required API
 `Queue<T>`: constructor; `enqueue(T)`, `dequeue()`, `peek()`, `size()`, `isEmpty()`.
 ## Contract
-Null values are valid; enqueue adds at the back; dequeue removes and peek preserves the oldest item; empty access signals failure without mutation; no dequeue shifts elements.
+`Queue<T>` stores and returns the same object references, including `null`. `enqueue` mutates at the tail; `dequeue` returns and removes the oldest value; `peek` returns it without mutation. `dequeue` and `peek` on an empty queue throw `NoSuchElementException` and leave the queue unchanged. Capacity growth must complete before a new element becomes visible, and dequeue must not shift the remaining elements.
 ## Complexity Targets
 Enqueue amortized O(1); dequeue/peek/size/isEmpty O(1); O(n) contiguous space.
+## Verification
+Verify FIFO order, wraparound before and after growth, `null`, and empty-operation exceptions with unchanged state.

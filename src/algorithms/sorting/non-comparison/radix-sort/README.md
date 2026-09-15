@@ -4,6 +4,8 @@ Stable least-significant-digit counting passes order fixed-width unsigned intege
 ## Required API
 `RadixSort.sort(int[] items)`.
 ## Contract
-Process LSD to MSD with a stable fixed-radix inner counting sort; preserve equal order; reuse auxiliary storage; allocation failure leaves input unchanged.
+Sort the supplied `int[]` in place by treating each value as an unsigned fixed-width key. Process least-significant digit to most-significant digit with a stable fixed-radix counting pass, preserve equal-value order, and reuse auxiliary storage across passes. Allocate auxiliary storage before writing the input; digit extraction and place-value progression must not overflow. A null array throws `NullPointerException` before mutation; an empty array is valid.
 ## Complexity Targets
 All cases O(d(n+k)), O(n+k) auxiliary space.
+## Verification
+Verify stable LSD passes, equal values, unsigned ordering, auxiliary-buffer reuse, null-array exception, and no partial mutation when allocation fails.

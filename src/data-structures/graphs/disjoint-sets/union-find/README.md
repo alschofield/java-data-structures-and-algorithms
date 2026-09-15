@@ -4,6 +4,8 @@ A parent forest combines path compression with union by rank or size.
 ## Required API
 `UnionFind`: constructor `(int elementCount)`; `find(int)`, `union(int,int)`, `connected(int,int)`, `setCount()`.
 ## Contract
-Elements are `[0,n)` and begin singleton; invalid values fail cleanly; redundant unions do not alter ranks or count; representatives are compared for equality only, not a particular value.
+`elementCount` must be nonnegative; a negative count throws `IllegalArgumentException`. Elements are `[0, n)` and begin singleton. `find`, `union`, and `connected` throw `IndexOutOfBoundsException` for an invalid element before mutation. Redundant unions do not alter ranks or set count; representatives are compared for equality only, not for a particular numeric value. `find` may mutate parent links through path compression.
 ## Complexity Targets
 Find/union/connected amortized O(alpha(n)); construction O(n); O(n) space.
+## Verification
+Verify singleton initialization, invalid indexes, compression, rank or size union, redundant unions, and set-count changes only for merges.

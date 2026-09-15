@@ -4,6 +4,8 @@ Bottom-up max-heapify and repeated root-to-tail extraction sort an array in plac
 ## Required API
 `HeapSort.sort(T[] items, Comparator<T>)`.
 ## Contract
-Sort ascending; not stable; use implicit indices and bottom-up O(n) heap construction; null nonempty input fails cleanly.
+Sort the supplied `T[]` ascending in place under the comparator, retaining the same element references. The sort is not stable. Use implicit array indices and bottom-up O(n) heap construction. Child-index arithmetic must not overflow `int` before bounds checks. A null array or comparator throws `NullPointerException` before mutation; an empty array is valid.
 ## Complexity Targets
 All cases O(n log n), O(1) iterative space.
+## Verification
+Verify bottom-up heapification, sorted output with equal references, instability, null-argument exceptions, and in-place mutation.

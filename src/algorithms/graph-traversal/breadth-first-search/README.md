@@ -4,6 +4,8 @@ A FIFO frontier visits each distance layer before the next.
 ## Required API
 `BreadthFirstSearch.traverse(GraphView graph, int source)` returning index visit order; distance/parent variants are keyed by vertex index.
 ## Contract
-Mark on enqueue; visit each reachable vertex once; ignore edge weights; reject a source index outside the view; support vertices added before traversal, cycles, self-loops, and disconnected graphs without mutation; distances are minimum hops.
+The traversal reads a `GraphView` without mutating it and returns vertex indexes, not node handles. A null graph throws `NullPointerException`; a source outside `[0, graph.vertexCount())` throws `IndexOutOfBoundsException` before traversal. Mark vertices when enqueued, visit every reachable vertex exactly once, and ignore edge weights. Vertices present when traversal starts are supported; cycles, self-loops, and disconnected vertices do not change the contract. The order follows the view's neighbor iteration order, and distance/parent variants are keyed by index with distances measured in minimum hops.
 ## Complexity Targets
 O(V+E) time and O(V) space for a `GraphView` whose weighted-neighbor iteration totals O(E).
+## Verification
+Verify dynamic views, source-index validation, levels and parent distances, ignored weights, cycles, self-loops, disconnected vertices, deterministic branch order, and graph non-mutation.
