@@ -1,9 +1,29 @@
 # Data Structures and Algorithms in Java
 
-The `src/` taxonomy mirrors the canonical C curriculum's 26 applicable leaves. Every one has a contract README and a generated JUnit test-first scaffold under the matching `tests/` path. No production Java source is supplied.
+## Purpose and Status
 
-`ArrayList<T>` is the native dynamic-sequence baseline and is not a separate curriculum exercise. It may be used where a topic needs contiguous backing storage.
+A language-specific, from-first-principles data-structures-and-algorithms learning curriculum.
+Target-scaffold repository. Production Java source is intentionally learner-owned.
 
-## Verification
+## Curriculum Coverage
 
-`mvn test` intentionally fails to compile until the documented production APIs exist. Implement topics from first principles: do not delegate a learning structure or algorithm to JDK collections, search utilities, or sorting utilities except for `ArrayList<T>` as the allowed native dynamic-sequence baseline.
+26 applicable topic leaves. Matching JUnit test-first scaffolds live under `tests/`.
+
+## Commands
+
+```sh
+mvn test
+```
+
+## Conventions
+
+`ArrayList<T>` is the allowed native dynamic-sequence baseline when contiguous dynamic storage is needed.
+Implement learning targets directly; do not delegate to JDK collections, search utilities, sorting utilities, or priority queues.
+
+## Documentation Contract Template
+
+Each topic leaf README uses these sections: `Implementation Status`, `How It Works`, `Required API`, `Contract`, `Complexity Targets`, and `Verification`. The leaf README is authoritative for that topic; source and tests must preserve its language-specific API syntax and stated behavior.
+
+## Repository-Specific Notes
+
+Production implementations are learner-owned. Documentation and verification scaffolding may describe the required work but do not substitute for it.
